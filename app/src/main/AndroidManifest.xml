@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 5.4 Deklarasi Permission untuk Content Provider -->
+    <permission android:name="com.viesto.pengayaan5.READ_MAHASISWA"
+        android:protectionLevel="normal" />
+    <permission android:name="com.viesto.pengayaan5.WRITE_MAHASISWA"
+        android:protectionLevel="signature" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Pengayaan5">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Pengayaan5">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 5.4 Mendaftarkan Content Provider -->
+        <provider
+            android:name=".MahasiswaProvider"
+            android:authorities="com.viesto.pengayaan5.provider"
+            android:exported="true"
+            android:readPermission="com.viesto.pengayaan5.READ_MAHASISWA"
+            android:writePermission="com.viesto.pengayaan5.WRITE_MAHASISWA" />
+
+    </application>
+
+</manifest>
